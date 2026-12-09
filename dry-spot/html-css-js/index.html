@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dry Spot – Chaat Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+<header>
+  <div class="brand"><img src="logo.png" alt="">DRY SPOT</div>
+  <nav class="nav" id="nav" aria-label="Main menu"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#bill">Bill</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="hbtns">
+    <button class="pill" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <button class="pill" id="theme" aria-label="Toggle dark mode">◐</button>
+    <button class="pill solid" id="cartBtn">Cart <span id="badge">0</span></button>
+  </div>
+</header>
+<section class="hero" id="home">
+  <div>
+    <h1>Dry Spot</h1>
+    <p>Mushroom and gobi, tossed dry and served hot. Our chaat counter has been open since 2026.</p>
+    <button class="pill solid" id="seeMenu">See the menu</button>
+  </div>
+  <div class="logo"><img src="logo.png" alt="Dry Spot logo, a green mushroom, since 2026"></div>
+</section>
+<main id="menu">
+  <div class="tabs" role="group" aria-label="Menu filter">
+    <button class="tab" aria-pressed="true" data-f="All">All</button>
+    <button class="tab" aria-pressed="false" data-f="Starters">Starters</button>
+    <button class="tab" aria-pressed="false" data-f="Biryani">Biryani</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<section class="info-sec" id="bill"><div class="wrap"><h2>Make a bill</h2><p>Add items, type the customer’s name, then generate the bill.</p>
+<div class="billgrid"><div class="bpick"><label for="cust"><b>Customer name</b></label><input id="cust" placeholder="e.g. Ravi Kumar" autocomplete="off"><div id="quick"></div>
+<div class="pay"><b>Payment method</b><div class="paym" role="group" aria-label="Payment method"><button class="pm" aria-pressed="true" data-pm="Cash">Cash</button><button class="pm" aria-pressed="false" data-pm="UPI">UPI</button><button class="pm" aria-pressed="false" data-pm="Card">Card</button></div><div id="payx"></div></div></div>
+<div class="sheet" id="billsheet"><div class="sh-h"><b>DRY SPOT</b><span id="bno">Draft bill</span></div><div class="sh-m">Customer: <b id="bcust">–</b><br><span id="bdate">Not generated yet</span></div>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody id="blines"></tbody></table>
+<div class="sh-t"><span>Total</span><b id="btot">₹0</b></div><div class="sh-p" id="bpay"></div><div class="bqr" id="bqr" hidden></div><div class="sh-a"><button class="pill solid" id="bgen">Generate bill</button><button class="pill" id="bprint">Print</button><button class="pill" id="bnew">New bill</button></div></div></div></div></section>
+<section class="info-sec alt" id="about"><div class="wrap"><h2>About Dry Spot</h2><p>We cook mushrooms and cauliflower the dry way: hot pan, little oil, big flavour. Every starter is tossed to order, and the biryani is layered fresh.</p>
+<div class="facts"><div><b>Tossed to order</b><span>Nothing sits under a lamp.</span></div><div><b>Mushroom first</b><span>Five of our seven dishes are built around mushrooms.</span></div><div><b>Open since 2026</b><span>A new spot with a short, honest menu.</span></div></div></div></section>
+<section class="info-sec alt" id="contact"><div class="wrap"><h2>Visit us</h2><p>Order here, or come to the counter. Replace the details below with your own.</p>
+<div class="facts"><div><b>Find us</b><span>[Your address]</span></div><div><b>Call to order</b><span>[Your phone number]</span></div><div><b>Opening hours</b><span>[Your opening hours]</span></div></div></div></section>
+<footer>Dry Spot, since 2026. Fresh, dry and full of flavour.</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside id="cart" aria-label="Your cart">
+  <header><h2>Your order</h2><button class="x" style="position:static" id="closeCart" aria-label="Close cart">✕</button></header>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">₹0</span></div>
+  <input id="name" placeholder="Your name or table number" aria-label="Your name or table number">
+  <button class="pill big" id="clearCart">Clear cart</button>
+  <button class="pill solid big" id="order">Place order</button>
+</aside>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Item details"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
